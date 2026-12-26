@@ -8,7 +8,7 @@ const rl = readline.createInterface({
 });
 const lines = rl[Symbol.asyncIterator]();
 
-r
+// Show a question and wait for the answer
 async function ask(question) {
   process.stdout.write(question);
   const { value, done } = await lines.next();
