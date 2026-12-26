@@ -1,5 +1,4 @@
-// Student Grade Calculator
-// Run with: node student_grades.js
+
 
 const readline = require("readline");
 
@@ -9,7 +8,7 @@ const rl = readline.createInterface({
 });
 const lines = rl[Symbol.asyncIterator]();
 
-// Show a question and wait for the answer
+r
 async function ask(question) {
   process.stdout.write(question);
   const { value, done } = await lines.next();
@@ -20,7 +19,7 @@ async function ask(question) {
   return value.trim();
 }
 
-// Keep asking until the answer is not empty
+
 async function askText(question) {
   while (true) {
     const answer = await ask(question);
@@ -29,7 +28,7 @@ async function askText(question) {
   }
 }
 
-// Keep asking until the answer is a number between min and max
+
 async function askNumber(question, min, max, wholeOnly = false) {
   while (true) {
     const answer = await ask(question);
@@ -49,7 +48,7 @@ function calculateAverage(subjects) {
   return total / subjects.length;
 }
 
-// Change these limits to match your school's grading scale
+
 function getGrade(average) {
   if (average >= 90) return "A";
   if (average >= 80) return "B";
