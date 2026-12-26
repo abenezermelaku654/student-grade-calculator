@@ -4,20 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Grade Calculator</title>
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; background: #eef2f7; color: #1f2937; }
-  main { max-width: 480px; margin: 24px auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px #0001; }
-  h1 { margin-top: 0; font-size: 1.5rem; text-align: center; }
-  label { display: block; margin-bottom: 12px; font-weight: 600; }
-  input { width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
-  .row { display: flex; gap: 8px; margin-bottom: 8px; }
-  .row input { margin: 0; min-width: 0; }
-  .row .score { width: 90px; flex-shrink: 0; }
-  button { padding: 10px 14px; border: 0; border-radius: 6px; font: inherit; cursor: pointer; background: #e2e8f0; }
-  button[type=submit] { width: 100%; margin-top: 12px; background: #2563eb; color: #fff; }
-  #result { margin-top: 16px; padding: 16px; border-radius: 8px; background: #f1f5f9; line-height: 1.6; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
@@ -31,57 +18,6 @@
   </form>
   <div id="result" hidden aria-live="polite"></div>
 </main>
-<script>
-  const form = document.getElementById("form");
-  const subjects = document.getElementById("subjects");
-  const result = document.getElementById("result");
-
-  function addSubject() {
-    if (subjects.children.length >= 20) return;
-    const row = document.createElement("div");
-    row.className = "row";
-    row.innerHTML =
-      '<input placeholder="Subject" aria-label="Subject" required pattern=".*\\S.*">' +
-      '<input class="score" type="number" min="0" max="100" step="any" placeholder="Score" aria-label="Score" required>' +
-      '<button type="button" aria-label="Remove subject">×</button>';
-    row.querySelector("button").onclick = () => {
-      if (subjects.children.length > 1) row.remove();
-      result.hidden = true;
-    };
-    subjects.appendChild(row);
-  }
-
-  function getGrade(average) {
-    if (average >= 90) return "A";
-    if (average >= 80) return "B";
-    if (average >= 70) return "C";
-    if (average >= 60) return "D";
-    return "F";
-  }
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const scores = [...subjects.querySelectorAll(".score")].map((input) => Number(input.value));
-    const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
-    const grade = getGrade(average);
-    const lines = [
-      "Name: " + document.getElementById("name").value.trim(),
-      "ID: " + document.getElementById("studentId").value.trim(),
-      "Average: " + average.toFixed(2),
-      "Grade: " + grade,
-      "Result: " + (grade === "F" ? "Fail" : "Pass"),
-    ];
-    result.replaceChildren(...lines.map((text) => {
-      const line = document.createElement("div");
-      line.textContent = text;
-      return line;
-    }));
-    result.hidden = false;
-  });
-
-  form.addEventListener("input", () => { result.hidden = true; });
-  document.getElementById("add").onclick = () => { addSubject(); result.hidden = true; };
-  for (let i = 0; i < 3; i++) addSubject();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
